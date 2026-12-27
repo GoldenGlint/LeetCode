@@ -22,8 +22,6 @@ class Solution:
                 low+=1
                 mid+=1
             else: # nums[mid]==1
-                nums[mid]=nums[low]
-                nums[low]=1
                 mid+=1
 
 
