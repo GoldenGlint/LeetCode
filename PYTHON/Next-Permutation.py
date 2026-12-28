@@ -3,11 +3,11 @@ class Solution:
         """
         Do not return anything, modify nums in-place instead.
         """
-        pivot=float('-inf')
+        pivot=-1
         for i in range (len(nums)-1):
             if nums[i+1]>nums[i]:
                 pivot=i
-        if pivot==float('-inf'):
+        if pivot==-1:
             left=0
             right=len(nums)-1
             while(left<right):
@@ -19,10 +19,10 @@ class Solution:
         else:
             swapper=0
             swapval=float('inf')
-            for i in range(pivot+1, len(nums)):
+            for i in range(len(nums)-1, pivot, -1):
                 if nums[i]>nums[pivot] and nums[i]<=swapval:
-                    swapper=max(swapper, i)
-                    swapval=nums[i]
+                    swapper=i
+                    break
 
             temp=nums[pivot]
             nums[pivot]=nums[swapper]
