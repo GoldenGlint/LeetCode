@@ -1,6 +1,6 @@
 # Django debugging practice
 
-Three original exercises for practicing navigation, diagnosis, small fixes and verification. These are not questions from a real Amazon assessment.
+Six original exercises for practicing navigation, diagnosis, small fixes and verification. These are not questions from a real Amazon assessment.
 
 You do not need to know Django in advance. Start with exercise 1 only. There is intentionally broken application code in each exercise. The tests describe the intended behavior.
 
@@ -101,6 +101,9 @@ This simulates an HTTP request and checks the returned status code and JSON. It 
 | 1: Inventory | [Issue](inventory/ISSUE.md) | 20–30 min, guided | 5 pass / 2 fail |
 | 2: Orders | [Issue](orders/ISSUE.md) | 30–40 min, hints | 5 pass / 3 fail |
 | 3: Bookings | [Issue](bookings/ISSUE.md) | 40–60 min, timed | 6 pass / 3 fail |
+| 4: Catalog | [Issue](catalog/ISSUE.md) | 10–20 min | 3 pass / 3 fail |
+| 5: Lending | [Issue](lending/ISSUE.md) | 15–25 min | 3 pass / 3 fail |
+| 6: Quotes | [Issue](quotes/ISSUE.md) | 20–30 min | 6 pass / 2 fail |
 
 Run one exercise:
 
@@ -108,15 +111,22 @@ Run one exercise:
 python manage.py test inventory
 python manage.py test orders
 python manage.py test bookings
+python manage.py test catalog
+python manage.py test lending
+python manage.py test quotes
 ```
 
-Only run the full suite after completing all three exercises, since the other apps still contain their original bugs.
+Only run the full suite after completing all six exercises, since the other apps still contain their original bugs.
 
 ```bash
 python manage.py test
 ```
 
-The final target is **24 passing tests**. Solutions are intentionally not included. Each exercise is independent and designed to have a small fix.
+The final target is **44 passing tests**. Solutions are intentionally not included. Each exercise is independent and designed to have a small fix.
+
+## Round 2: start with catalog
+
+If you have already finished the first three exercises, no new setup is required. Activate your existing virtual environment, pull the new commit, then run `python manage.py test catalog -v 2`. Do one exercise at a time. The new tests use direct `self.client.get(...)` calls and avoid nested helpers, so the request flow is easier to follow. Begin with the issue report, choose one failing test, and trace its request.
 
 ## 5. Useful debugging commands
 

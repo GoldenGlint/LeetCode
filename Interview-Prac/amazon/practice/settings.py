@@ -9,6 +9,9 @@ INSTALLED_APPS = [
     "inventory",
     "orders",
     "bookings",
+    "catalog",
+    "lending",
+    "quotes",
 ]
 MIDDLEWARE = []
 ROOT_URLCONF = "practice.urls"
