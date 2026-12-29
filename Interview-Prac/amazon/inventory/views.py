@@ -39,4 +39,5 @@ def restock(request, product_id):
         return JsonResponse({"error": "Quantity must be positive"}, status=400)
 
     product.stock += quantity
+    Product.objects.filter(id=product_id).update(stock=product.stock)
     return JsonResponse({"id": product.id, "stock": product.stock})

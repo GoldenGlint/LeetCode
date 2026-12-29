@@ -17,7 +17,7 @@ def cancel_order(order_id):
         raise InvalidOrderState("Only pending orders can be cancelled")
 
     for line in order.lines.all():
-        Item.objects.filter(id=line.item_id).update(stock=F("stock") + 1)
+        Item.objects.filter(id=line.item_id).update(stock=F("stock") + line.quantity)
 
     order.status = Order.Status.CANCELLED
     order.save(update_fields=["status"])
