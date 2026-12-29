@@ -10,7 +10,7 @@ def listings(request):
     results = Listing.objects.filter(active=True)
 
     if category:
-        results.filter(category=category)
+        results=results.filter(category=category)
 
     rows = list(results.order_by("id").values("id", "name", "category"))
     return JsonResponse({"listings": rows})
